@@ -1,0 +1,12 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "mvn-compile",
+			"type": "shell",
+			"command": "mvn -q -DskipTests compile",
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}

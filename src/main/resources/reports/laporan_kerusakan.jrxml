@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="laporan_kerusakan"
+              pageWidth="842"
+              pageHeight="595"
+              columnWidth="802"
+              leftMargin="20"
+              rightMargin="20"
+              topMargin="20"
+              bottomMargin="20"
+              uuid="2f4c4966-5f72-4d67-9f33-05f3e510c8d1">
+    <property name="com.jaspersoft.studio.data.defaultdataadapter" value="mysql"/>
+    <parameter name="REPORT_TITLE" class="java.lang.String"/>
+    <queryString>
+        <![CDATA[
+            SELECT lk.id_laporan, u.nama, f.nama_fasilitas, lk.tanggal, lk.status, lk.deskripsi
+            FROM laporan_kerusakan lk
+            JOIN users u ON lk.id_user = u.id_user
+            JOIN fasilitas f ON lk.id_fasilitas = f.id_fasilitas
+            ORDER BY lk.tanggal DESC
+        ]]> 
+    </queryString>
+    <field name="id_laporan" class="java.lang.Integer"/>
+    <field name="nama" class="java.lang.String"/>
+    <field name="nama_fasilitas" class="java.lang.String"/>
+    <field name="tanggal" class="java.sql.Date"/>
+    <field name="status" class="java.lang.String"/>
+    <field name="deskripsi" class="java.lang.String"/>
+    <title>
+        <band height="60">
+            <staticText>
+                <reportElement x="0" y="0" width="802" height="30" uuid="2ecdd6d0-373c-4f8b-8886-f23e69d7b6f4"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="18" isBold="true"/>
+                </textElement>
+                <text><![CDATA[$P{REPORT_TITLE}]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="0" y="30" width="802" height="20" uuid="9bfd31e7-4229-4d9f-86ca-0cc4702e3f3f"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <text><![CDATA[Daftar laporan kerusakan fasilitas]]></text>
+            </staticText>
+        </band>
+    </title>
+    <columnHeader>
+        <band height="30">
+            <staticText>
+                <reportElement x="0" y="0" width="60" height="20" uuid="536f0b96-04f8-42f9-b835-917644e8f4b3"/>
+                <textElement>
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[ID]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="70" y="0" width="120" height="20" uuid="fa61af1a7a0d-8292-409e-999f-c24c5a77d4f4"/>
+                <textElement>
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[Pelapor]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="200" y="0" width="150" height="20" uuid="efdc54f7d3f4-4cfe-988e-0fa1bc8751d7"/>
+                <textElement>
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[Fasilitas]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="360" y="0" width="80" height="20" uuid="c7f0fd4a-5bf0-4d2c-8f6f-bf07ad7ecf9f"/>
+                <textElement>
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[Tanggal]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="450" y="0" width="90" height="20" uuid="bbaab49f-59f7-4d4d-bca6-91f9c9e9f7c8"/>
+                <textElement>
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[Status]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="550" y="0" width="252" height="20" uuid="3cf0394c-924a-4d38-8c6c-3d3a439654d4"/>
+                <textElement>
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[Deskripsi]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+    <detail>
+        <band height="25">
+            <textField>
+                <reportElement x="0" y="0" width="60" height="20" uuid="d7aebc01-e5cd-4f91-a279-a01d30790f48"/>
+                <textFieldExpression><![CDATA[$F{id_laporan}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="70" y="0" width="120" height="20" uuid="56334f2c-d13d-42b1-98ee-4e5d2f53ca3c"/>
+                <textFieldExpression><![CDATA[$F{nama}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="200" y="0" width="150" height="20" uuid="a5ebdf9b-3b15-4f61-95f5-75c1dfc038ef"/>
+                <textFieldExpression><![CDATA[$F{nama_fasilitas}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="360" y="0" width="80" height="20" uuid="e0bd7f23-f14a-4f1e-9980-2adf773fb697"/>
+                <textFieldExpression><![CDATA[$F{tanggal}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="450" y="0" width="90" height="20" uuid="d4d7c31d-bb2d-4d41-a85c-2f0f-c3d2597765e7"/>
+                <textFieldExpression><![CDATA[$F{status}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="550" y="0" width="252" height="20" uuid="bf6f2180-6f21-4d45-9cfe-9d1fe2d07b4b"/>
+                <textFieldExpression><![CDATA[$F{deskripsi}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+</jasperReport>
